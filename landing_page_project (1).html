@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Personal - Juan Pérez</title>
+  <style>
+    /* Paleta de colores */
+    :root {
+      --primario: #1e3a8a;
+      --secundario: #3b82f6;
+      --complementario: #f59e0b;
+      --fondo: #f9fafb;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--fondo);
+      color: var(--primario);
+    }
+
+    header {
+      background: var(--secundario);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--complementario);
+    }
+
+    section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .btn {
+      background: var(--secundario);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--complementario);
+    }
+
+    footer {
+      background: var(--primario);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Animaciones */
+    .fade-in {
+      animation: fadeIn 2s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .scale:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portafolio Personal - Juan Pérez</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="fade-in">
+    <h2>Bienvenido</h2>
+    <p>Soy Juan Pérez, estudiante de Ingeniería Mecánica Industrial con pasión por el diseño y la tecnología.</p>
+    <img src="https://via.placeholder.com/400x250" alt="Imagen de perfil" class="scale">
+  </section>
+
+  <section id="proyectos">
+    <h2>Mis Proyectos</h2>
+    <p>Aquí presento algunos de mis trabajos destacados:</p>
+    <ul style="list-style:none; padding:0;">
+      <li>⚙️ Diseño de una pieza mecánica en CAD</li>
+      <li>💡 Creación de un prototipo de robot móvil</li>
+      <li>🌱 Proyecto comunitario de reciclaje</li>
+    </ul>
+    <button class="btn" onclick="mostrarMensaje()">Ver más</button>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <form id="formulario">
+      <label for="nombre">Nombre:</label><br>
+      <input type="text" id="nombre" name="nombre"><br><br>
+
+      <label for="email">Correo:</label><br>
+      <input type="email" id="email" name="email"><br><br>
+
+      <button type="submit" class="btn">Enviar</button>
+    </form>
+    <p id="mensaje"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Juan Pérez - Portafolio Personal</p>
+  </footer>
+
+  <script>
+    // Botón dinámico
+    function mostrarMensaje() {
+      alert("Muy pronto añadiré más proyectos. ¡Gracias por tu interés!");
+    }
+
+    // Validación del formulario
+    document.getElementById("formulario").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value;
+      const email = document.getElementById("email").value;
+      const mensaje = document.getElementById("mensaje");
+
+      if (nombre.length < 3) {
+        mensaje.textContent = "El nombre debe tener al menos 3 caracteres.";
+        mensaje.style.color = "red";
+        return;
+      }
+
+      if (email.trim() === "") {
+        mensaje.textContent = "El correo no puede estar vacío.";
+        mensaje.style.color = "red";
+        return;
+      }
+
+      mensaje.textContent = "Formulario enviado correctamente.";
+      mensaje.style.color = "green";
+    });
+  </script>
+</body>
+</html>
